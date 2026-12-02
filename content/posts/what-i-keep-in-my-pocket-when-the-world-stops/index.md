@@ -51,8 +51,8 @@ So I've been carrying an offline IT Toolkit and I've found it useful. Six small 
 
 3. **The Swiss Army knife.** It opens boxes. Then one day a laptop needs its drive pulled for recovery, or a panel needs a tiny screwdriver. Hardware is part of security. A lot of fixes start with a screw. Funnily enough, I used the small blade to remove a paper jam this morning.
 
-4. **The bullet pen.** It signs for packages. In an incident, systems go down and so do the notes. Paper does not get encrypted. I write the time, what I did, and who was there. That is a chain of custody, and it holds up later.
-
+4. **The bullet pen.** Writing things by hand helps me remember them. When helping people, I note the time, what I did, so I can reference it later. Paper doesn't crash!
+   
 5. **The USB-C flash drive.** It carries the files I need when downloads are not an option. Installers, drivers, and rescue tools do not matter until the network dies. Encrypt anything private on it. Unless you want any Joe Schmo with a computer reading your info.
    
 6. **The slim card wallet.** It is small and easy to ignore. This houses my USB drive, flashlight, and pen. I keep a little cash in it. During the Iberian blackout, ATMs, phones, and internet access failed. Card readers fail too. Cash should always work..
