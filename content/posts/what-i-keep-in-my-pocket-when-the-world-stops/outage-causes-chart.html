@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primary cause of data center operators' most recent impactful outage</title>
+<style>
+@font-face{font-family:"Public Sans";font-weight:400;font-style:normal;font-display:swap;src:url(https://cybersealreport.com/fonts/public-sans-400.woff2) format("woff2")}
+@font-face{font-family:"Public Sans";font-weight:600;font-style:normal;font-display:swap;src:url(https://cybersealreport.com/fonts/public-sans-600.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:400;font-style:normal;font-display:swap;src:url(https://cybersealreport.com/fonts/jetbrains-mono-400.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-style:normal;font-display:swap;src:url(https://cybersealreport.com/fonts/jetbrains-mono-500.woff2) format("woff2")}
+
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:"Public Sans",sans-serif;color:#2a2a28;font-size:16px;line-height:1.4}
+
+.chart{position:relative;width:100%;padding:4px 0 0}
+.rows{list-style:none;margin:0;padding:0}
+.row{
+  display:grid;
+  grid-template-columns:minmax(7.5rem,11rem) 1fr 3.25rem;
+  align-items:center;
+  column-gap:12px;
+  padding:7px 8px;
+  border-radius:8px;
+  outline:none;
+  cursor:default;
+}
+.row.is-top{background:#ffe6e2}
+.row:hover,.row:focus-visible{background:#ffe6e2}
+.row:focus-visible{outline:2px solid #ac1a1c;outline-offset:1px}
+
+.label{
+  font-family:"JetBrains Mono",monospace;
+  font-weight:400;
+  font-size:12px;
+  letter-spacing:.04em;
+  text-transform:uppercase;
+  color:#55554f;
+}
+.is-top .label{color:#2a2a28;font-weight:500}
+
+.track{display:block;width:100%;height:22px;overflow:visible}
+.grid-line{stroke:#e4e4e0;stroke-width:1}
+.bar{fill:#141414}
+.is-top .bar{fill:#d02c2b}
+.row:hover .bar,.row:focus-visible .bar{fill:#ac1a1c}
+
+.value{
+  font-family:"JetBrains Mono",monospace;
+  font-weight:500;
+  font-size:14px;
+  color:#2a2a28;
+  text-align:right;
+}
+
+.axis{
+  display:grid;
+  grid-template-columns:minmax(7.5rem,11rem) 1fr 3.25rem;
+  column-gap:12px;
+  padding:6px 8px 0;
+}
+.axis-scale{
+  grid-column:2;
+  display:flex;
+  justify-content:space-between;
+  border-top:1px solid #e4e4e0;
+  padding-top:4px;
+  font-family:"JetBrains Mono",monospace;
+  font-size:11px;
+  color:#55554f;
+}
+
+.tip{
+  position:absolute;
+  z-index:5;
+  left:0;top:0;
+  pointer-events:none;
+  background:#141414;
+  color:#f7f7f5;
+  font-family:"Public Sans",sans-serif;
+  font-size:13px;
+  line-height:1.35;
+  padding:7px 10px;
+  border-radius:8px;
+  max-width:15rem;
+  opacity:0;
+  visibility:hidden;
+  transition:opacity 120ms;
+}
+.tip.show{opacity:1;visibility:visible}
+.tip b{font-family:"JetBrains Mono",monospace;font-weight:500}
+.tip .tip-name{display:block;font-weight:600}
+
+.sr-only{
+  position:absolute;
+  width:1px;height:1px;
+  margin:-1px;padding:0;
+  overflow:hidden;
+  clip:rect(0 0 0 0);
+  clip-path:inset(50%);
+  white-space:nowrap;
+  border:0;
+}
+
+@media (max-width:520px){
+  .row{
+    grid-template-columns:1fr 3rem;
+    row-gap:2px;
+    padding:8px 6px;
+  }
+  .label{grid-column:1 / 2;font-size:11px}
+  .value{grid-column:2;grid-row:1 / 3;font-size:14px}
+  .track{grid-column:1 / 2}
+  .axis{grid-template-columns:1fr 3rem;padding:6px 6px 0}
+  .axis-scale{grid-column:1 / 2}
+}
+
+@media (prefers-reduced-motion:reduce){
+  .tip{transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="chart" id="chart">
+  <ul class="rows" id="rows" aria-hidden="true"></ul>
+  <div class="axis" aria-hidden="true">
+    <div class="axis-scale">
+      <span>0%</span><span>10%</span><span>20%</span><span>30%</span><span>40%</span><span>50%</span>
+    </div>
+  </div>
+  <div class="tip" id="tip" role="presentation" aria-hidden="true"></div>
+
+  <div class="sr-only">
+  <table>
+    <caption>Primary cause of data center operators' most recent impactful outage, share of respondents (n=96, global). Source: Uptime Institute, Annual Outage Analysis 2026.</caption>
+    <thead>
+      <tr><th scope="col">Cause</th><th scope="col">Share of respondents (%)</th></tr>
+    </thead>
+    <tbody id="table-body"></tbody>
+  </table>
+  </div>
+</div>
+
+<script>
+(function () {
+  var data = [
+    { name: "Power", value: 45 },
+    { name: "Cooling", value: 14 },
+    { name: "Network", value: 11 },
+    { name: "IT systems", value: 9 },
+    { name: "Fire suppression", value: 6 },
+    { name: "Security-related", value: 5 },
+    { name: "Unknown", value: 4 },
+    { name: "Outside providers", value: 3 },
+    { name: "Fire", value: 2 }
+  ];
+  var MAX = 50;
+  var SVGNS = "http://www.w3.org/2000/svg";
+
+  var rows = document.getElementById("rows");
+  var tbody = document.getElementById("table-body");
+  var tip = document.getElementById("tip");
+  var chart = document.getElementById("chart");
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function svg(tag, attrs) {
+    var n = document.createElementNS(SVGNS, tag);
+    for (var k in attrs) n.setAttribute(k, attrs[k]);
+    return n;
+  }
+
+  function buildTrack(value) {
+    var s = svg("svg", { "class": "track", "focusable": "false", "preserveAspectRatio": "none" });
+    var ticks = [0, 20, 40, 60, 80, 100];
+    for (var i = 0; i < ticks.length; i++) {
+      s.appendChild(svg("line", {
+        "class": "grid-line",
+        x1: ticks[i] + "%", x2: ticks[i] + "%", y1: "0", y2: "100%"
+      }));
+    }
+    s.appendChild(svg("rect", {
+      "class": "bar",
+      x: "0", y: "3", height: "16", rx: "3", ry: "3",
+      width: (value / MAX * 100) + "%"
+    }));
+    return s;
+  }
+
+  function showTip(item, anchor) {
+    tip.textContent = "";
+    var name = el("span", "tip-name", item.name);
+    var val = el("span", "");
+    var b = el("b", "", item.value + "%");
+    val.appendChild(b);
+    val.appendChild(document.createTextNode(" of respondents"));
+    tip.appendChild(name);
+    tip.appendChild(val);
+    tip.classList.add("show");
+    placeTip(anchor);
+  }
+
+  function placeTip(anchor) {
+    var c = chart.getBoundingClientRect();
+    var tw = tip.offsetWidth, th = tip.offsetHeight;
+    var x, y;
+    if (anchor && typeof anchor.clientX === "number") {
+      x = anchor.clientX - c.left + 14;
+      y = anchor.clientY - c.top - th - 10;
+    } else if (anchor && anchor.getBoundingClientRect) {
+      var r = anchor.getBoundingClientRect();
+      x = r.left - c.left + 12;
+      y = r.top - c.top - th - 4;
+    } else {
+      x = 0; y = 0;
+    }
+    if (x + tw > c.width) x = c.width - tw;
+    if (x < 0) x = 0;
+    if (y < 0) y = (anchor && anchor.clientY != null) ? anchor.clientY - c.top + 16 : 0;
+    tip.style.left = x + "px";
+    tip.style.top = y + "px";
+  }
+
+  function hideTip() { tip.classList.remove("show"); }
+
+  data.forEach(function (item, i) {
+    var li = el("li", "row" + (i === 0 ? " is-top" : ""));
+    li.tabIndex = 0;
+
+    li.appendChild(el("span", "label", item.name));
+    li.appendChild(buildTrack(item.value));
+    li.appendChild(el("span", "value", item.value + "%"));
+
+    li.addEventListener("mouseenter", function (e) { showTip(item, e); });
+    li.addEventListener("mousemove", function (e) { placeTip(e); });
+    li.addEventListener("mouseleave", hideTip);
+    li.addEventListener("focus", function () { showTip(item, li); });
+    li.addEventListener("blur", hideTip);
+    li.addEventListener("touchstart", function () { showTip(item, li); }, { passive: true });
+
+    rows.appendChild(li);
+
+    var tr = document.createElement("tr");
+    var th = document.createElement("th");
+    th.scope = "row";
+    th.textContent = item.name;
+    var td = document.createElement("td");
+    td.textContent = item.value + "%";
+    tr.appendChild(th);
+    tr.appendChild(td);
+    tbody.appendChild(tr);
+  });
+
+  document.addEventListener("touchstart", function (e) {
+    if (!chart.contains(e.target)) hideTip();
+  }, { passive: true });
+})();
+</script>
+</body>
+</html>
