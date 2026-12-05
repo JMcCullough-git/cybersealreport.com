@@ -4,7 +4,7 @@ date: 2026-12-01
 draft: false
 dek: If the lights go out tomorrow, this is what I want in my hand.
 tags:
-  - FieldNotes
+  - Field-Notes
 cover: ""
 coverAlt: ""
 featured: false
