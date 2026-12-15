@@ -39,9 +39,14 @@
     {{- $outside = $outside | append (findRE . $raw 3) }}
   {{- end }}
   {{- /* The site's own fonts are fine: the chart policy allows them. */}}
-  {{- $siteHost := (urls.Parse site.BaseURL).Host }}
+  {{- /* The live domain is listed too, because a local preview runs on localhost. */}}
+  {{- $hosts := slice (urls.Parse site.BaseURL).Host "cybersealreport.com" }}
   {{- $kept := slice }}
-  {{- range $outside }}{{ if not (strings.Contains . (printf "//%s/fonts/" $siteHost)) }}{{ $kept = $kept | append . }}{{ end }}{{ end }}
+  {{- range $outside }}
+    {{- $u := . }}{{ $ok := false }}
+    {{- range $hosts }}{{ if strings.Contains $u (printf "//%s/fonts/" .) }}{{ $ok = true }}{{ end }}{{ end }}
+    {{- if not $ok }}{{ $kept = $kept | append $u }}{{ end }}
+  {{- end }}
   {{- $outside = $kept }}
   {{- with $outside }}
     {{- warnf "Chart %q in %s loads files from another site, which the chart sandbox blocks. Ask for a self-contained file (all CSS and JS inline). Found: %s" $file $page.File.Path (delimit (first 3 .) " | ") }}
