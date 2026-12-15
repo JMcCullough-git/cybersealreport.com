@@ -105,6 +105,7 @@ The title shows in the dark bar above the code, next to a Copy button. Without `
 - An image on its own line becomes a numbered evidence figure, but only if it has a caption.
 - File names with spaces (like Obsidian's `Pasted image …png`) are fine.
 - The site publishes resized copies with **GPS and camera metadata stripped**. The original files never go online.
+- **Smaller image:** I add a width after the caption, like `![Caption|400](portrait.jpg)`. It shows up to 400 pixels wide, centered, in Obsidian and on the site. On a phone it still shrinks to fit. The `|400` never shows in the caption.
 
 ## Subscriber-only articles
 

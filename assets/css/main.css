@@ -339,6 +339,11 @@ a.tag--primary:hover { background: var(--accent-hover); color: #fff; }
 .evidence > a { display: block; }
 .evidence img { width: 100%; height: auto; border-radius: 10px; display: block; }
 .evidence__zoom { cursor: zoom-in; }
+/* ![Caption|400](photo.jpg): the image shows at its own (srcset) width, centered, and shrinks on small screens. */
+.evidence--sized { align-items: center; }
+.evidence--sized > a { max-width: 100%; }
+.evidence--sized img { width: auto; max-width: 100%; }
+.evidence--sized figcaption { text-align: center; }
 
 /* Image viewer (static/js/lightbox.js): full-size figure over a dark ink ground. */
 html.lightbox-open { overflow: hidden; }

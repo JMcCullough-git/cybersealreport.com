@@ -6,6 +6,8 @@
   (static/js/lightbox.js); without JavaScript the link opens the file. Inline images stay inline.
   File names with spaces (Obsidian's "Pasted image 2026….png") work as-is.
   An .html file (![Caption](chart.html)) becomes an interactive chart: see _partials/chart-embed.html.
+  Smaller image: add Obsidian's size after the caption, ![Caption|400](photo.jpg). It shows up
+  to 400px wide, centered, and still shrinks to fit a phone. The "|400" never reaches the page.
 */ -}}
 {{- $u := urls.Parse .Destination }}
 {{- $path := strings.TrimPrefix "./" $u.Path }}
@@ -15,32 +17,51 @@
 {{- else }}
 {{- $img := false }}
 {{- if not $u.IsAbs }}{{ $img = .Page.Resources.Get $path }}{{ end }}
-{{- $alt := .PlainText }}
+{{- /* Obsidian's size syntax: ![Caption|400](photo.jpg). Read the width, then drop it from the text. */}}
+{{- $sizeRE := `\s*\|\s*(\d{2,4})\s*$` }}
+{{- $size := 0 }}
+{{- with findRESubmatch $sizeRE .PlainText 1 }}{{ $size = int (strings.TrimLeft "0" (index (index . 0) 1) | default "0") }}{{ end }}
+{{- $alt := .PlainText | replaceRE $sizeRE "" }}
+{{- $text := .Text }}
+{{- if $size }}{{ $text = .Text | replaceRE $sizeRE "" | safeHTML }}{{ end }}
 {{- $src := .Destination }}
 {{- $full := .Destination }}
-{{- $w := 0 }}{{ $h := 0 }}
+{{- $w := 0 }}{{ $h := 0 }}{{ $srcset := "" }}
 {{- with $img }}
   {{- if and (eq .MediaType.MainType "image") (not (in (slice "svg" "gif") .MediaType.SubType)) }}
     {{- /* Re-encoded copies only: strips EXIF/GPS metadata. The original file is never published. */}}
     {{- $r := . }}{{ $big := . }}
     {{- if gt .Width 1360 }}{{ $r = .Resize "1360x webp q82" }}{{ else }}{{ $r = .Process "webp q82" }}{{ end }}
     {{- if gt .Width 2400 }}{{ $big = .Resize "2400x webp q85" }}{{ else }}{{ $big = .Process "webp q85" }}{{ end }}
+    {{- if $size }}
+      {{- /* A sized image: a copy at twice the width for sharp phone screens, described with
+             srcset and sizes so the browser shows it at the asked-for width. CSS can't use the
+             width attribute here, because .evidence img sets width: 100%. */}}
+      {{- if gt $size .Width }}{{ $size = .Width }}{{ end }}
+      {{- $target := math.Min (mul $size 2) .Width | int }}
+      {{- $r = .Resize (printf "%dx webp q82" $target) }}
+      {{- $srcset = printf "srcset=%q sizes=%q" (printf "%s %dw" $r.RelPermalink $r.Width) (printf "%dpx" $size) }}
+    {{- end }}
     {{- $src = $r.RelPermalink }}{{ $full = $big.RelPermalink }}{{ $w = $r.Width }}{{ $h = $r.Height }}
+    {{- if $size }}{{ $h = div (mul $h $size) $w }}{{ $w = $size }}{{ end }}
   {{- else }}
     {{- $full = .RelPermalink }}{{ $src = .RelPermalink }}
+    {{- $size = 0 }}{{/* SVG and GIF files keep the full width. */}}
   {{- end }}
+{{- else }}
+  {{- $size = 0 }}
 {{- end }}
 {{- if .IsBlock }}
-  {{- $caption := .Title | default .Text }}
+  {{- $caption := .Title | default $text }}
   {{- .Page.Store.Set "hasLightbox" true }}
-  <figure class="evidence">
-    <a class="evidence__zoom" href="{{ $full }}" aria-label="View full size{{ with $alt }}: {{ . }}{{ end }}"><img src="{{ $src }}"{{ with $w }} width="{{ . }}" height="{{ $h }}"{{ end }} alt="{{ $alt }}" loading="lazy"></a>
+  <figure class="evidence{{ if $size }} evidence--sized{{ end }}">
+    <a class="evidence__zoom" href="{{ $full }}" aria-label="View full size{{ with $alt }}: {{ . }}{{ end }}"><img src="{{ $src }}"{{ with $srcset }} {{ . | safeHTMLAttr }}{{ end }}{{ with $w }} width="{{ . }}"{{ with $h }} height="{{ . }}"{{ end }}{{ end }} alt="{{ $alt }}" loading="lazy"></a>
     {{- if $caption }}
       {{- .Page.Store.Add "figNum" 1 }}
     <figcaption><span class="fig-num">Fig. {{ .Page.Store.Get "figNum" }}</span>{{ $caption }}</figcaption>
     {{- end }}
   </figure>
 {{- else -}}
-  <img class="inline-img" src="{{ $src }}"{{ with $w }} width="{{ . }}" height="{{ $h }}"{{ end }} alt="{{ $alt }}" loading="lazy">
+  <img class="inline-img" src="{{ $src }}"{{ with $w }} width="{{ . }}"{{ with $h }} height="{{ . }}"{{ end }}{{ end }} alt="{{ $alt }}" loading="lazy">
 {{- end -}}
 {{- end }}
