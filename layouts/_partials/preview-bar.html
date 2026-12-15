@@ -1,0 +1,8 @@
+{{- /* Draft preview bar. Shows only in `hugo server --environment preview`, never on the live site. */ -}}
+<div class="preview-bar" role="note">
+  <span class="preview-bar__label">Draft preview</span>
+  <span class="preview-bar__text">
+    {{- if .Draft }}This article is a draft. Run <strong>Publish draft</strong> in Obsidian when it’s ready.
+    {{- else }}Only you can see this. Drafts are mixed in with published posts.{{ end -}}
+  </span>
+</div>

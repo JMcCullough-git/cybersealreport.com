@@ -5,6 +5,7 @@
 </head>
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
+{{- if eq hugo.Environment "preview" }}{{ partial "preview-bar.html" . }}{{ end }}
 <div class="page">
   {{- partial "header.html" . }}
   {{- block "main" . }}{{ end }}

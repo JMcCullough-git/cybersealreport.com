@@ -79,8 +79,25 @@ Open http://localhost:1313. Node isn't needed to preview the site. Cloudflare's 
 
 1. **New draft.** In Obsidian, the **New article** or **New investigation** template creates a note in `drafts/`.
 2. **Write.** I fill in the properties, write the story, and drag in screenshots. A caption under an image becomes a numbered "Fig. N".
-3. **Publish.** The **Publish draft** template moves the folder into `content/`.
-4. **Sync.** Obsidian Git commits and pushes. Cloudflare builds and goes live.
+3. **Preview.** I double-click `preview-drafts.cmd` on Windows or `preview-drafts.command` on Mac. The site opens in my browser with my drafts mixed in, exactly as it will look live. Each save in Obsidian refreshes the page.
+4. **Publish.** The **Publish draft** template moves the folder into `content/`.
+5. **Sync.** Obsidian Git commits and pushes. Cloudflare builds and goes live.
+
+### Draft preview
+
+The preview runs only on my computer, at `http://localhost:1313`. Nothing is uploaded, so drafts stay private even though this repo is public.
+
+- A red **Draft preview** bar sits across the top so I never mistake it for the live site.
+- The subscriber gate and signup form are off while previewing.
+- It needs Hugo installed once: `winget install Hugo.Hugo.Extended` on Windows or `brew install hugo` on Mac.
+- The settings live in `config/preview/hugo.toml`. Cloudflare's build never uses them, so drafts can't reach the live site.
+
+To start it from Obsidian instead, install the free **Shell commands** plugin and add one command. On Windows, set the plugin's shell to PowerShell. Then run the command from the command palette.
+
+| System | Command |
+|---|---|
+| Windows | `Start-Process "{{vault_path}}\preview-drafts.cmd"` |
+| Mac | `open "{{vault_path}}/preview-drafts.command"` |
 
 The full syntax lives in two cheatsheets. One covers articles. The other covers investigations.
 
@@ -98,6 +115,8 @@ The full syntax lives in two cheatsheets. One covers articles. The other covers 
 | `static/` | Fonts, icons, scripts, and security headers |
 | `obsidian/` | Writing templates and the article cheatsheet |
 | `hugo.toml` | Site settings, menus, and newsletter config |
+| `config/preview/` | Draft preview settings. Never used by Cloudflare. |
+| `preview-drafts.cmd`, `preview-drafts.command` | Double-click to preview drafts on Windows or Mac |
 | `wrangler.jsonc` | Tells Cloudflare to serve the `public/` folder Hugo builds |
 
 ## Cloudflare build settings

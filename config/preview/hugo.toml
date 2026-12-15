@@ -1,0 +1,38 @@
+# Draft preview settings. Used only by `hugo server --environment preview`,
+# which preview-drafts.cmd (Windows) and preview-drafts.command (Mac) run.
+# Cloudflare's build never uses this environment, so drafts can't reach the live site.
+buildDrafts = true
+
+# Turn off the subscriber gate and the signup form while previewing.
+[params.newsletter]
+  action = ""
+
+# Show drafts/ alongside published content. Listing mounts replaces Hugo's defaults,
+# so the default folders are listed too.
+[[module.mounts]]
+  source = "content"
+  target = "content"
+[[module.mounts]]
+  source = "drafts/posts"
+  target = "content/posts"
+[[module.mounts]]
+  source = "drafts/investigations"
+  target = "content/investigations"
+[[module.mounts]]
+  source = "static"
+  target = "static"
+[[module.mounts]]
+  source = "layouts"
+  target = "layouts"
+[[module.mounts]]
+  source = "assets"
+  target = "assets"
+[[module.mounts]]
+  source = "data"
+  target = "data"
+[[module.mounts]]
+  source = "i18n"
+  target = "i18n"
+[[module.mounts]]
+  source = "archetypes"
+  target = "archetypes"

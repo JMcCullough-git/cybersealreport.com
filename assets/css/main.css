@@ -70,6 +70,10 @@ input::placeholder { color: var(--faint); }
 .skip-link:focus { left: 16px; color: var(--on-dark); }
 
 .page { min-height: 100vh; display: flex; flex-direction: column; }
+
+/* Draft preview bar: only rendered by `hugo server --environment preview` */
+.preview-bar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; padding: 10px 20px; background: var(--accent); color: #fff; font-size: 14px; line-height: 1.4; }
+.preview-bar__label { font-family: var(--font-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
 .container { max-width: 1240px; width: 100%; margin: 0 auto; padding-left: 32px; padding-right: 32px; }
 
 /* ---------- Header ---------- */
