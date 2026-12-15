@@ -5,9 +5,9 @@
   What it does:
   - Reads the chart's HTML file from the article folder and publishes a copy at
     /embeds/<article>/<file>.html. Every other file in the folder stays private.
-  - Adds three things to that copy: its own Content-Security-Policy (the site's strict
-    policy is removed for /embeds/* in static/_headers), the site fonts, and a tiny script
-    that reports the chart's height so the frame fits.
+  - Adds four things to that copy: its own Content-Security-Policy (the site's strict
+    policy is removed for /embeds/* in static/_headers), the site fonts, a rule that hides
+    sideways overflow, and a tiny script that reports the chart's height so the frame fits.
   - Shows it in a sandboxed iframe: the chart's scripts run, but in an opaque origin with
     no access to the site, cookies, forms, popups or top-level navigation.
   - Warns at build time if the chart tries to load anything from another site. Charts must
@@ -57,6 +57,10 @@
   {{- $csp := printf "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src %s data:; connect-src 'none'; media-src 'none'; base-uri 'none'; form-action 'none'" (strings.TrimSuffix "/" ($fontBase | replaceRE `^(https?://[^/]+).*$` "$1")) }}
   {{- $head := printf `<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="%s"><meta name="robots" content="noindex">` $csp }}
   {{- $fonts := printf `<style>@font-face{font-family:"Public Sans";src:url(%spublic-sans-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"Public Sans";src:url(%spublic-sans-600.woff2) format("woff2");font-weight:600 700;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url(%sjetbrains-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}@font-face{font-family:"JetBrains Mono";src:url(%sjetbrains-mono-500.woff2) format("woff2");font-weight:500 700;font-display:swap}</style>` $fontBase $fontBase $fontBase $fontBase }}
+  {{- /* A chart a few pixels wider than the frame (a negative margin, a long label) gets a
+         sideways scrollbar, and that scrollbar's height then adds a vertical one. Hiding
+         sideways overflow stops both. The height script below still sizes the frame. */}}
+  {{- $fonts = printf "%s<style>html{overflow-x:hidden}</style>" $fonts }}
   {{- /* Reports the content height to the article. It measures the page box, so off-layout
          extras (tooltips, visually hidden tables) don't add empty space. It only re-measures
          when the width changes, so a chart sized to 100% of the frame can't keep growing itself. */}}
