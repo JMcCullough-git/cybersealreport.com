@@ -425,6 +425,13 @@ html.lightbox-open { overflow: hidden; }
 .about__portrait { position: relative; aspect-ratio: 4 / 5; border-radius: 14px; overflow: hidden; }
 .about__contact { display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
 .about__contact a { font-weight: 600; }
+.about__linkedin { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 12px 16px; font-size: 15px; text-align: center; }
+/* One button, two spots: under the photo on phones, bottom right of the text on desktop. */
+.about__linkedin--main { display: none; }
+@media (min-width: 820px) {
+  .about__linkedin--side { display: none; }
+  .about__linkedin--main { display: flex; align-self: flex-end; margin-top: 32px; padding: 12px 22px; }
+}
 .about__pgp { font: 400 12px/1.5 var(--font-mono); color: var(--muted); word-break: break-all; }
 .about__main { flex: 2 1 420px; max-width: 680px; display: flex; flex-direction: column; }
 .about__main .page-title { margin-top: 14px; }
