@@ -50,6 +50,9 @@ ignoreFiles = ['\.obsidian', '\.trash', '(^|/)Untitled( \d+)?\.md$', 'Investigat
   description = "Independent reporting, technical analysis, and field notes on the stories behind cybersecurity."
   disclaimer = "Every article is human-written, not AI-generated."
 
+  # LinkedIn profile for the "Connect with me on LinkedIn" button on the About page. Empty = no button.
+  linkedin = "https://www.linkedin.com/in/jack-mccullough-687657312/"
+
   # Visitor analytics: Cloudflare Web Analytics (no cookies, no personal data).
   # Paste the token from Cloudflare → Web Analytics → your site → manual setup snippet.
   # Leave it empty ("") to turn analytics off.
