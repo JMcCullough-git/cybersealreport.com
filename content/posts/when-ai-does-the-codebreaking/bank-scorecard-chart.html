@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Public Sans";src:url("https://cybersealreport.com/fonts/public-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("https://cybersealreport.com/fonts/public-sans-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://cybersealreport.com/fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://cybersealreport.com/fonts/jetbrains-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+html,body{margin:0;padding:0;background:transparent}
+body{font-family:"Public Sans",sans-serif;color:#2a2a28}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chart{position:relative;width:100%;box-sizing:border-box;padding:8px 0 4px}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid #e4e4e0}
+.key{display:flex;align-items:center;gap:8px;font-size:14px;color:#55554f}
+.key b{font-family:"JetBrains Mono",monospace;font-weight:500;color:#2a2a28}
+.dot{flex:none;width:28px;height:28px;border-radius:50%;box-sizing:border-box}
+.key .dot{width:14px;height:14px}
+.own{background:#d02c2b}
+.guest{background:#ffe6e2;border:2px solid #ac1a1c}
+.none{background:#e4e4e0;border:1px solid #55554f}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 12px}
+.bank{display:flex;flex-direction:column;align-items:flex-start;gap:6px;cursor:default}
+.name{font-size:14px;font-weight:600;line-height:1.3}
+.rank{font-family:"JetBrains Mono",monospace;font-size:12px;color:#55554f}
+.tip{position:absolute;z-index:2;max-width:250px;padding:8px 10px;background:#141414;color:#ffffff;font-size:13px;line-height:1.45;border-radius:8px;pointer-events:none;opacity:0;transition:opacity 120ms}
+.tip b{font-weight:600}
+@media (max-width:600px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bank{flex-direction:row;align-items:center;gap:10px}.dot{width:24px;height:24px}}
+</style>
+</head>
+<body>
+<table class="sr-only">
+  <caption>Do the 10 largest U.S. banks publicly mention post-quantum encryption on their own websites?</caption>
+  <thead><tr><th scope="col">Asset rank</th><th scope="col">Bank</th><th scope="col">Finding</th><th scope="col">Notes</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><th scope="row">JPMorgan Chase</th><td>Describes its own work</td><td>Research on quantum-resistant cryptography and upgrading its systems, April 2026 and September 2025</td></tr>
+    <tr><td>2</td><th scope="row">Bank of America</th><td>Outside guests only</td><td>Event write-up quoting outside speakers, event held February 2025</td></tr>
+    <tr><td>3</td><th scope="row">Citi</th><td>Describes its own work</td><td>Citi Institute reports urging migration, January and March 2026</td></tr>
+    <tr><td>4</td><th scope="row">Wells Fargo</th><td>No public mention found</td><td></td></tr>
+    <tr><td>5</td><th scope="row">Goldman Sachs</th><td>Outside guests only</td><td>Outside expert quoted in a May 2021 research newsletter</td></tr>
+    <tr><td>6</td><th scope="row">U.S. Bank</th><td>No public mention found</td><td></td></tr>
+    <tr><td>7</td><th scope="row">Capital One</th><td>Describes its own work</td><td>Says a product already uses hybrid post-quantum key exchange, page undated</td></tr>
+    <tr><td>8</td><th scope="row">PNC</th><td>No public mention found</td><td>A third-party scan suggests its website already uses post-quantum key exchange</td></tr>
+    <tr><td>9</td><th scope="row">Truist</th><td>No public mention found</td><td></td></tr>
+    <tr><td>10</td><th scope="row">BNY</th><td>No public mention found</td><td></td></tr>
+  </tbody>
+</table>
+
+<div class="chart" aria-hidden="true">
+  <div class="legend">
+    <span class="key"><span class="dot own"></span>Describes its own work <b>3</b></span>
+    <span class="key"><span class="dot guest"></span>Outside guests only <b>2</b></span>
+    <span class="key"><span class="dot none"></span>No public mention found <b>5</b></span>
+  </div>
+  <div class="grid">
+    <div class="bank" data-tip="<b>JPMorgan Chase</b> · Rank 1<br>Describes its own work. Published research on quantum-resistant cryptography and says it is upgrading its systems. Apr 2026, Sept 2025"><span class="dot own"></span><span><span class="name">JPMorgan Chase</span><br><span class="rank">#1</span></span></div>
+    <div class="bank" data-tip="<b>Citi</b> · Rank 3<br>Describes its own work. Citi Institute reports urge organizations to start migrating now. Jan and Mar 2026"><span class="dot own"></span><span><span class="name">Citi</span><br><span class="rank">#3</span></span></div>
+    <div class="bank" data-tip="<b>Capital One</b> · Rank 7<br>Describes its own work. Says a product already uses hybrid post-quantum key exchange. Page undated"><span class="dot own"></span><span><span class="name">Capital One</span><br><span class="rank">#7</span></span></div>
+    <div class="bank" data-tip="<b>Bank of America</b> · Rank 2<br>Outside guests only. An event write-up quotes outside speakers. No bank plan given. Event Feb 2025"><span class="dot guest"></span><span><span class="name">Bank of America</span><br><span class="rank">#2</span></span></div>
+    <div class="bank" data-tip="<b>Goldman Sachs</b> · Rank 5<br>Outside guests only. An outside expert is quoted in a research newsletter. May 2021"><span class="dot guest"></span><span><span class="name">Goldman Sachs</span><br><span class="rank">#5</span></span></div>
+    <div class="bank" data-tip="<b>Wells Fargo</b> · Rank 4<br>No public mention found on its own websites."><span class="dot none"></span><span><span class="name">Wells Fargo</span><br><span class="rank">#4</span></span></div>
+    <div class="bank" data-tip="<b>U.S. Bank</b> · Rank 6<br>No public mention found on its own websites."><span class="dot none"></span><span><span class="name">U.S. Bank</span><br><span class="rank">#6</span></span></div>
+    <div class="bank" data-tip="<b>PNC</b> · Rank 8<br>No public mention found. A third-party scan suggests its website already uses post-quantum key exchange."><span class="dot none"></span><span><span class="name">PNC*</span><br><span class="rank">#8</span></span></div>
+    <div class="bank" data-tip="<b>Truist</b> · Rank 9<br>No public mention found on its own websites."><span class="dot none"></span><span><span class="name">Truist</span><br><span class="rank">#9</span></span></div>
+    <div class="bank" data-tip="<b>BNY</b> · Rank 10<br>No public mention found on its own websites."><span class="dot none"></span><span><span class="name">BNY</span><br><span class="rank">#10</span></span></div>
+  </div>
+  <div class="tip"></div>
+</div>
+
+<script>
+(function(){
+  var chart=document.querySelector('.chart'),tip=chart.querySelector('.tip');
+  function show(el,x,y){
+    tip.innerHTML=el.getAttribute('data-tip');tip.style.opacity='1';
+    var r=chart.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    var left=Math.max(0,Math.min(x-r.left-w/2,r.width-w));
+    var top=y-r.top-h-12;if(top<0){top=y-r.top+16;}
+    tip.style.left=left+'px';tip.style.top=top+'px';
+  }
+  function hide(){tip.style.opacity='0';}
+  Array.prototype.forEach.call(chart.querySelectorAll('[data-tip]'),function(el){
+    el.addEventListener('mousemove',function(e){show(el,e.clientX,e.clientY);});
+    el.addEventListener('mouseleave',hide);
+    el.addEventListener('click',function(e){var b=el.querySelector('.dot').getBoundingClientRect();show(el,b.left+b.width/2,b.top);e.stopPropagation();});
+  });
+  document.addEventListener('click',hide);
+})();
+</script>
+</body>
+</html>

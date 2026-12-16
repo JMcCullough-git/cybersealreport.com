@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+@font-face{font-family:"Public Sans";src:url("https://cybersealreport.com/fonts/public-sans-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Public Sans";src:url("https://cybersealreport.com/fonts/public-sans-600.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://cybersealreport.com/fonts/jetbrains-mono-400.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"JetBrains Mono";src:url("https://cybersealreport.com/fonts/jetbrains-mono-500.woff2") format("woff2");font-weight:500;font-style:normal;font-display:swap}
+html,body{margin:0;padding:0;background:transparent;overflow-x:hidden}
+body{font-family:"Public Sans",sans-serif;color:#2a2a28}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.chart{position:relative;width:100%;box-sizing:border-box;padding:8px 0 4px}
+.plot{margin-right:120px}
+.row{margin-bottom:22px;cursor:default}
+.label{font-size:15px;font-weight:600;line-height:1.35;margin-bottom:8px}
+.track{position:relative;height:32px;display:flex;align-items:center;background:repeating-linear-gradient(90deg,#e4e4e0 0,#e4e4e0 1px,transparent 1px,transparent 25%);box-shadow:inset -1px 0 0 #e4e4e0}
+.bar{position:relative;height:24px}
+.val{position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);font-family:"JetBrains Mono",monospace;font-weight:500;font-size:15px;white-space:nowrap;color:#2a2a28;display:flex;align-items:center;gap:8px}
+.gain{font-size:12px;font-weight:500;color:#ac1a1c;background:#ffe6e2;padding:3px 7px;border-radius:5px}
+.marker{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed #141414}
+.axis{position:relative;height:20px;border-top:1px solid #e4e4e0;margin-top:-10px}
+.axis span{position:absolute;top:4px;transform:translateX(-50%);font-family:"JetBrains Mono",monospace;font-size:12px;color:#55554f}
+.axis span:first-child{transform:none}
+.axis span:last-child{transform:translateX(-100%)}
+.tip{position:absolute;z-index:2;max-width:250px;padding:8px 10px;background:#141414;color:#ffffff;font-size:13px;line-height:1.45;border-radius:8px;pointer-events:none;opacity:0;transition:opacity 120ms}
+.tip b{font-family:"JetBrains Mono",monospace;font-weight:500}
+@media (max-width:480px){.label{font-size:14px}.val{font-size:14px}.plot{margin-right:112px}}
+</style>
+</head>
+<body>
+<div class="sr-only"><table>
+  <caption>Share of browser connections to Cloudflare using post-quantum key agreement</caption>
+  <thead><tr><th scope="col">Period</th><th scope="col">Share</th><th scope="col">Source</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Late 2025</th><td>52%</td><td>Cloudflare Radar 2025 Year in Review, December 2025</td></tr>
+    <tr><th scope="row">December 2026</th><td>73%, up 21 points</td><td>Cloudflare blog, December 1 and 3, 2026</td></tr>
+  </tbody>
+</table></div>
+
+<div class="chart" aria-hidden="true">
+  <div class="plot">
+    <div class="row" data-tip="<b>52%</b> of human HTTPS traffic to Cloudflare used post-quantum key agreement.<br>Source: Cloudflare Radar 2025 Year in Review, Dec 2025">
+      <div class="label">Late 2025</div>
+      <div class="track"><div class="bar" style="width:52%;background:#141414"><span class="val">52%</span></div></div>
+    </div>
+    <div class="row" data-tip="<b>73%</b> of human HTTPS traffic to Cloudflare uses post-quantum key agreement, up <b>21</b> points in a year. The dashed line marks last year's 52%.<br>Source: Cloudflare, Dec 1 and 3, 2026">
+      <div class="label">December 2026</div>
+      <div class="track">
+        <div class="bar" style="width:73%;background:#d02c2b"><span class="val">73%<span class="gain">+21 pts</span></span></div>
+        <div class="marker" style="left:52%"></div>
+      </div>
+    </div>
+    <div class="axis"><span style="left:0">0%</span><span style="left:25%">25%</span><span style="left:50%">50%</span><span style="left:75%">75%</span><span style="left:100%">100%</span></div>
+  </div>
+  <div class="tip"></div>
+</div>
+
+<script>
+(function(){
+  var chart=document.querySelector('.chart'),tip=chart.querySelector('.tip');
+  function show(el,x,y){
+    tip.innerHTML=el.getAttribute('data-tip');tip.style.opacity='1';
+    var r=chart.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    var left=Math.max(0,Math.min(x-r.left-w/2,r.width-w));
+    var top=y-r.top-h-12;if(top<0){top=y-r.top+16;}
+    tip.style.left=left+'px';tip.style.top=top+'px';
+  }
+  function hide(){tip.style.opacity='0';}
+  Array.prototype.forEach.call(chart.querySelectorAll('[data-tip]'),function(el){
+    el.addEventListener('mousemove',function(e){show(el,e.clientX,e.clientY);});
+    el.addEventListener('mouseleave',hide);
+    el.addEventListener('click',function(e){var b=el.querySelector('.bar').getBoundingClientRect();show(el,b.left+b.width,b.top);e.stopPropagation();});
+  });
+  document.addEventListener('click',hide);
+})();
+</script>
+</body>
+</html>
