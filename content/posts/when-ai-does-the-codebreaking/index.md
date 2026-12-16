@@ -4,7 +4,7 @@ date: 2026-12-14
 draft: false
 dek: First, a math teacher. Now, a machine.
 tags:
-  - investigations
+  - cryptography
 cover: cover.jpeg
 coverAlt: ""
 featured: true
